@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money Explorers: Class 1</title>
+<style>
+:root{--bg:#dff3ff;--c:#fff;--t:#14304a;--a:#ff9f1c;--g:#1f9d6f;--r:#d6405f;--l:#14304a22}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2438;--c:#193552;--t:#eef7ff;--l:#ffffff33}}
+*{box-sizing:border-box}
+body{margin:0;font:19px/1.55 ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--t)}
+main{max-width:720px;margin:auto;padding:12px 16px 40px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;max-width:720px;margin:auto}
+h1{font-size:34px;margin:8px 0}h2{margin:22px 0 4px}
+.card{background:var(--c);border-radius:24px;padding:22px;margin:12px 0;border:3px solid var(--l)}
+button{font:inherit;font-weight:700;border:0;border-radius:16px;padding:12px 20px;background:var(--a);color:#14304a;cursor:pointer;margin:5px}
+button.o{background:var(--c);color:var(--t);border:3px solid var(--a)}
+button:focus-visible{outline:4px solid var(--t);outline-offset:2px}
+.big{font-size:68px;text-align:center;min-height:90px}
+.big span{display:inline-block;animation:b 1.3s infinite ease-in-out}
+.big span:nth-child(2){animation-delay:.25s}.big span:nth-child(3){animation-delay:.5s}
+@keyframes b{50%{transform:translateY(-16px) rotate(7deg)}}
+.say{animation:f .7s;font-size:22px}@keyframes f{from{opacity:0;transform:translateY(10px)}}
+.bar{height:12px;background:var(--l);border-radius:9px;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .4s}
+.ok{color:var(--g);font-weight:700}.no{color:var(--r);font-weight:700}
+.ctr{text-align:center}small{opacity:.8}
+@media(prefers-reduced-motion:reduce){.big span{animation:none}}
+</style></head><body>
+<nav><button class="o" onclick="home()">🏠 Home</button><button class="o" onclick="rp()">🔁 Replay</button><button class="o" id="v" onclick="vt()">🔊 Voice on</button></nav>
+<main id="A"></main>
+<script>
+const S=(e,s)=>({t:'s',e:e.split(' '),s}),Q=(s,o,a,f)=>({t:'q',s,o,a,f}),N=(s,a,f)=>({t:'n',s,a,f}),K=(s,i)=>({t:'k',s,i}),M=(s,m,k,i)=>({t:'m',s,m,k,i});
+const L=[
+{c:'Class 1',n:'What is money?',d:'Coins, notes, buying and working',do:'Find three coins or notes at home, or draw them. Say each name out loud.',s:[
+S('🐵 💰','Hello friend! I am Coco the monkey. Today we learn about money. Money is what we give to get the things we need.'),
+S('🥭 🧑‍🌾 🪙','A farmer grows sweet mangoes. You give the farmer some coins, and you get a mango. Giving money to get something is called buying.'),
+S('🪙 💵','Money comes as coins and notes. In India, we count money in rupees.'),
+Q('Which one of these is money?',['🍎 An apple','🪙 A ten rupee coin','🧸 A toy'],1,'A coin is money!'),
+S('👩‍🍳 🍞 🪙','Where does money come from? From work! A baker works hard and bakes bread. People buy the bread, and the baker gets money.'),
+Q('A tailor sews clothes and sells them. What does the tailor get?',['Money','Nothing','A mango'],0,'Work earns money.'),
+M('Shop time! You have ₹10. Buy what you like, but keep ₹2 in your pocket.',10,2,[['🍬','Sweet',2],['🍪','Biscuit',5],['🍎','Apple',4],['🎈','Balloon',3]])]},
+{c:'Class 1',n:'Needs and wants',d:'Telling the difference, with reasons',do:'Look around your home. Point to two needs and two wants. Say why.',s:[
+S('🐵 🤔','Coco has a question. Do we need everything we want? Let us find out!'),
+S('🍚 👟 📚','A need is something you must have to live and learn, like food, shoes for school, and a notebook.'),
+S('🧸 🍭 🎮','A want is something nice to have, like toys, candy and games. Wants are not bad. But we must know the difference.'),
+K('Is it a need or a want?',[['🍚','Food',1,'Food is a need. We cannot live without it.'],['🧸','Toy',0,'A toy is fun, but it is a want.'],['👟','School shoes',1,'Shoes for school are a need.'],['🍭','Candy',0,'Candy is yummy, but it is a want.'],['💧','Water',1,'Water is a need.'],['🎮','Video game',0,'Games are a want.']]),
+Q('You have ₹20. You need a pencil for ₹5. You want a toy for ₹20. What is the smart choice?',['Buy the pencil first','Buy the toy first','Buy nothing'],0,'Needs come first!'),
+S('🏆 🐵','Well done! Always ask yourself: is this a need, or is it a want?')]},
+{c:'Class 1',n:'Counting coins',d:'Adding, change and a fruit stall',do:'Take 10 small things as pretend coins. Make ₹7 in two different ways.',s:[
+S('🪙 🪙 🪙','Coins can be added up. A one rupee coin, plus another one rupee coin, makes two rupees.'),
+Q('You have a ₹5 coin and a ₹2 coin. How much money is that?',['₹3','₹7','₹10'],1,'Five plus two is seven.'),
+Q('How many ₹1 coins make ₹5?',['3','5','10'],1,'Five ₹1 coins make ₹5.'),
+S('🛒 🥕 🪙','Now let us go shopping. A carrot costs ₹3. If you pay with a ₹5 coin, the shopkeeper gives you change. Change is the money left over.'),
+Q('A carrot costs ₹3. You pay ₹5. How much change do you get?',['₹1','₹2','₹3'],1,'Five minus three is two.'),
+M('Fruit stall! You have ₹15. Buy fruits, and keep ₹5.',15,5,[['🍌','Banana',3],['🍇','Grapes',6],['🍉','Melon',9],['🍊','Orange',4]])]},
+{c:'Class 1',n:'Coins and notes',d:'Skill: Money basics. Small and big money',do:'Draw a ₹1 coin, a ₹5 coin and a ₹10 note. Which is worth the most?',s:[
+S('🪙 💵 🐵','Coco has a bag of money. Some are coins. Some are paper notes. Each one has a number on it. The number tells how much it is worth.'),
+S('1️⃣ 5️⃣ 🔟','A one rupee coin is small. A five rupee coin is worth more. A ten rupee note is worth more again. Bigger numbers are worth more.'),
+Q('Which is worth the most?',['₹1 coin','₹5 coin','₹10 note'],2,'Ten is bigger than five and one.'),
+Q('Which is worth the least?',['₹2 coin','₹1 coin','₹5 coin'],1,'One is the smallest.'),
+N('How many ₹1 coins make a ₹2 coin?',2,'Two ₹1 coins make ₹2.'),
+M('You have ₹20 in your bag. Buy things, but keep ₹5.',20,5,[['🍪','Biscuit',5],['🍎','Apple',7],['✏️','Pencil',3],['🧁','Cake',10]])]},
+{c:'Class 1',n:'Helping and earning',d:'Skill: Earning. Jobs and helping',do:'Do one helping job at home today. Tell the family what you did.',s:[
+S('🧹 🧺 🍽️','At home, family members help each other. We sweep, fold clothes and set the table. Helping is kind.'),
+S('👨‍🌾 👩‍🏫 👮','Grown-ups do jobs outside too. A farmer grows food. A teacher teaches. A police officer keeps us safe. People earn money for their work.'),
+{t:'k',l:['Job','Play'],s:'Is it a job that earns money?',i:[['👨‍🌾','Farmer growing rice',1,'Yes, a job.'],['🧸','Playing with a toy',0,'That is play.'],['👩‍⚕️','Doctor helping patients',1,'Yes, a job.'],['😴','Sleeping',0,'That is rest.']]},
+Q('A baker bakes bread. What does the baker get?',['Money','A bus','A cloud'],0,'Work earns money.'),
+N('Mum gives you ₹2 for each job. You do 3 jobs. How many rupees?',6,'2 plus 2 plus 2 is 6.'),
+M('You earned ₹15 from helping. Spend a little, but save at least ₹5.',15,5,[['🍬','Sweets',3],['🎈','Balloon',4],['🖍️','Crayons',6],['🧸','Small toy',10]])]},
+{c:'Class 1',n:'Saving in a jar',d:'Skill: Saving. Keeping money for later',do:'Make a jar from a box or bottle. Put one coin in it today.',s:[
+S('🏺 🪙','Coco has a jar. He puts coins in it. Saving means keeping money for later.'),
+S('📅 🏺 🧸','After many days the jar is full! Now Coco can buy the toy he really wanted. Waiting is hard, but it is worth it.'),
+N('Coco puts ₹2 in his jar on Monday and ₹3 on Tuesday. How much is in the jar?',5,'2 plus 3 is 5.'),
+Q('Which one is saving?',['Putting a coin in a jar','Buying a sweet at once','Losing a coin'],0,'Saving means keeping it for later.'),
+Q('Your jar has ₹10. The toy costs ₹10. What can you do?',['Buy the toy','Wait forever','Break the jar'],0,'You have enough!'),
+M('You have ₹12. Spend a little, but put at least ₹6 in your jar.',12,6,[['🍬','Sweet',2],['🎈','Balloon',4],['🍪','Biscuit',5],['🧸','Small toy',9]])]},
+{c:'Class 1',n:'Think before you buy',d:'Skill: Spending wisely. Stop, think, choose',do:'Before you ask for something, say: Do I need it? How much is it?',s:[
+S('✋ 🤔 ✅','Stop. Think. Choose. Before we buy, we stop and think. Do I need it? Is the price good?'),
+S('🍬 🍭 🍫','Coco sees many sweets. He wants them all! But he has only ₹5. He must choose.'),
+Q('You have ₹5. A pen costs ₹4. A toy costs ₹9. What can you buy?',['The pen','The toy','Both'],0,'You only have five rupees.'),
+Q('You need a notebook. A friend says: Buy a toy! What is smart?',['Buy the notebook first','Buy the toy','Buy nothing'],0,'Needs come first.'),
+N('A pencil costs ₹3 and an eraser costs ₹2. How much for both?',5,'3 plus 2 is 5.'),
+K('Need or want?',[['📓','Notebook',1,'A need.'],['🎮','Game',0,'A want.'],['🥛','Milk',1,'A need.'],['🍭','Lollipop',0,'A want.']])]},
+{c:'Class 1',n:'Sharing and giving',d:'Skill: Sharing. Being kind with what we have',do:'Share something with someone today. Notice how it feels.',s:[
+S('🎁 🤝','Sharing means giving some of what you have to others. You can share food, toys, time and money.'),
+S('🐵 🍪 🐘','Coco has 6 biscuits. His friend Elly has none. Coco gives some to Elly. Both are happy.'),
+N('Coco shares 6 biscuits equally between himself and Elly. How many does each get?',3,'6 shared between 2 is 3 each.'),
+Q('Which is a kind way to share money?',['Helping someone who needs it','Hiding it','Throwing it away'],0,'Giving helps people.'),
+Q('Sharing means you lose everything. True or false?',['True','False'],1,'You give a little and keep some.'),
+M('You have ₹10. Buy a gift for your friend, and keep ₹3.',10,3,[['🍬','Sweets',3],['🎈','Balloon',4],['🖍️','Crayons',6],['📖','Storybook',8]])]},
+{c:'Class 1',n:'At the shop',d:'Skill: Spending. Price, paying and change',do:'Play shop with your family. Put prices from ₹1 to ₹10 and practise paying and change.',s:[
+S('🏪 🛒 🧑‍🌾','At a shop, we choose things, ask the price and pay. If we pay too much, the shopkeeper gives us change.'),
+S('🥕 🪙 🪙','A carrot costs ₹3. If we pay ₹5, we get ₹2 back. That is change.'),
+N('A mango costs ₹6. You pay ₹10. How much change do you get?',4,'10 minus 6 is 4.'),
+N('An apple costs ₹4 and a banana costs ₹3. How much in all?',7,'4 plus 3 is 7.'),
+Q('The shopkeeper says ₹8. You give ₹10. What do you get back?',['₹2','₹8','Nothing'],0,'10 minus 8 is 2.'),
+M('Fruit shop! You have ₹20. Buy fruit, but keep ₹5 for the bus.',20,5,[['🍌','Banana',4],['🍎','Apple',6],['🍇','Grapes',8],['🍉','Melon',10]])]},
+{c:'Class 1',n:'Keeping money safe',d:'Skill: Stay safe. Where money lives',do:'Choose a safe place for your jar or box. Show it to an adult.',s:[
+S('🔒 🏠 🪙','Money must be kept safe. We can keep it in a jar, a box, a purse or a bank. Not on the floor, and not in a pocket with a hole.'),
+S('🙋 🐵','Coco has a rule. He tells a grown-up he trusts when he gets money or spends money. This keeps him safe.'),
+Q('Where is a safe place for your coins?',['A jar or box at home','A bus seat','The garden'],0,'Keep it somewhere safe.'),
+Q('A stranger asks for your money. What do you do?',['Say no and tell an adult','Give it','Run away with it'],0,'Tell a trusted adult.'),
+{t:'k',l:['Safe','Unsafe'],s:'Is it safe or unsafe?',i:[['🏺','Keeping coins in a jar',1,'Safe.'],['🧒','Giving coins to a stranger',0,'Unsafe.'],['🙋','Telling an adult about money',1,'Safe.'],['🕳️','Dropping coins carelessly',0,'Unsafe. You may lose them.']]},
+Q('You lose a coin. What should you do?',['Tell an adult and look again','Blame a friend','Cry all day'],0,'It is okay. Tell an adult.')]},
+{c:'Class 1',n:'My first goal',d:'Skill: Planning. A goal, a plan and waiting',do:'Pick a toy or book you want. Draw it, write its price, and plan how many weeks to save.',s:[
+S('⭐ 🎯 🧸','A goal is something you really want. Coco wants a ₹20 toy. He makes a plan to reach his goal.'),
+S('📅 🏺 ➕','The plan: save ₹5 each week. Week one, five. Week two, ten. Week three, fifteen. Week four, twenty!'),
+N('Coco saves ₹5 a week. How many weeks to reach ₹20?',4,'5, 10, 15, 20. That is four weeks.'),
+N('Coco has saved ₹12. His goal is ₹20. How much more does he need?',8,'20 minus 12 is 8.'),
+Q('What helps you reach a goal?',['Saving a little each week','Spending it all at once','Forgetting the goal'],0,'Small steps add up.'),
+M('You have ₹15. Your goal is ₹20. Spend a little, but keep at least ₹10 for the goal.',15,10,[['🍬','Sweet',2],['🎈','Balloon',4],['🍪','Biscuit',5],['🎠','Ride',8]])]},
+{c:'Class 1',n:'My money review',d:'Skill: Everything together. The grand money mela',do:'Teach one thing from this course to someone at home.',s:[
+S('🎉 🐵','You did it, money explorer! Let us remember all we learned.'),
+S('🪙 👷 🏺','Money buys things. We earn it by working. We save some in a jar.'),
+S('🛒 🎁 🔒','We spend with care. We share with others. We keep our money safe.'),
+Q('What do we do before we buy?',['Stop and think','Buy quickly','Hide'],0,'Stop, think, choose.'),
+Q('Which one is a need?',['Food','A toy','Candy'],0,'Food is a need.'),
+N('You saved ₹6 and earned ₹4. How much do you have?',10,'6 plus 4 is 10.'),
+Q('What is sharing?',['Giving some to others','Taking from others','Hiding it'],0,'Sharing is kind.'),
+M('Grand money mela! You have ₹30. Save at least ₹10, and buy one gift for a friend.',30,10,[['🎁','Gift for a friend',6],['🍦','Ice cream',8],['🎈','Balloons',5],['🧸','Soft toy',15],['📒','Notebook',7]])]}
+];
+L.sort((a,b)=>a.c<b.c?-1:a.c>b.c?1:0);
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[r(0,a.length-1)];
+const G={
+cnt:()=>{const n=r(2,9),e=pk(['🍎','🍌','🪙','🍬','🎈']);return N(`Count them: ${e.repeat(n)} How many are there?`,n,`There are ${n}.`)},
+share:()=>{const k=r(2,6);return N(`You have ${2*k} sweets. You share them equally with 1 friend. How many sweets does each person get?`,k,`${2*k} shared between 2 is ${k}.`)},
+goal1:()=>{const p=r(2,5),w=r(2,5);return N(`A toy costs ₹${p*w}. You save ₹${p} each week. How many weeks will it take?`,w,`${p} each week, ${w} weeks makes ${p*w}.`)},
+cmpv:()=>{const a=r(1,9),b=a+r(1,9),f=r(0,1);return Q(`Which is worth more?`,[`₹${f?b:a}`,`₹${f?a:b}`],f?0:1,'The bigger number is worth more.')},
+coins:d=>{const a=r(1,2+d),b=r(1,5+d),c=r(2,10*d);return N(`You have a ₹${a} coin, a ₹${b} coin and ₹${c} in notes. How many rupees in all?`,a+b+c,`${a} plus ${b} plus ${c} is ${a+b+c}.`)},
+change:d=>{const p=r(2,8*d),y=p+r(1,6*d);return N(`A snack costs ₹${p}. You pay ₹${y}. How much change do you get?`,y-p,`${y} minus ${p} is ${y-p}.`)},
+nw:()=>{const x=pk([['rice',0],['water',0],['school shoes',0],['medicine',0],['a school bag',0],['candy',1],['a toy car',1],['a video game',1],['ice cream',1],['a new cap',1]]);return Q(`Is ${x[0]} a need or a want?`,['Need','Want'],x[1],x[1]?'It is nice to have, so it is a want.':'You must have it, so it is a need.')},
+times:d=>{const a=r(2,3+d),b=r(2,4+d);return N(`Coco sells ${a} glasses of lemonade at ₹${b} each. How many rupees does he earn?`,a*b,`${a} times ${b} is ${a*b}.`)},
+goal:d=>{const w=r(3,6+d),p=r(1,4+d)*5;return N(`A goal costs ₹${w*p}. You save ₹${p} each week. How many weeks will it take?`,w,`${w*p} divided by ${p} is ${w}.`)},
+cmp:d=>{const x=r(5,10*d),y=x+r(1,5),f=r(0,1),a=f?y:x,b=f?x:y;return Q(`Same notebook. Shop A sells it for ₹${a}. Shop B sells it for ₹${b}. Which is cheaper?`,['Shop A','Shop B'],a<b?0:1,'Same thing, so the lower price is the better buy.')},
+bud:()=>{const t=r(2,9)*20;return N(`You get ₹${t}. You save half and spend a quarter. How many rupees are left to share?`,t/4,`Half is ${t/2}, a quarter is ${t/4}, so ${t/4} is left.`)},
+intr:()=>{const h=r(1,9),p=pk([2,4,5,10]);return N(`Interest is ${p} percent a year. How many rupees of interest on ₹${h*100} in one year?`,h*p,`${p} for every 100, with ${h} hundreds, is ${h*p}.`)},
+pct:()=>{const k=r(2,12);return N(`What is 10 percent of ₹${k*10}?`,k,`One tenth of ${k*10} is ${k}.`)},
+profit:d=>{const c=r(4,10+d),p=r(2,6),q=r(2,5+d);return N(`Coco buys a mango for ₹${c} and sells it for ₹${c+p}. He sells ${q} mangoes. What is his total profit?`,p*q,`Profit on one is ${p}. ${q} times ${p} is ${p*q}.`)},
+borrow:()=>{const b=r(1,9)*100,e=r(1,5)*10;return N(`You borrow ₹${b} and pay back ₹${b+e}. How many rupees extra do you pay?`,e,`${b+e} minus ${b} is ${e}.`)},
+infl:()=>{const o=r(2,9)*10,i=r(2,9);return N(`A book cost ₹${o} last year. Now it costs ₹${o+i}. How many rupees more is it?`,i,`${o+i} minus ${o} is ${i}.`)},
+safe:()=>{const x=pk([['Sharing your PIN with a friend',1],['Asking an adult before paying online',0],['Telling a caller your OTP',1],['Keeping your password secret',0],['Clicking a prize link from a stranger',1],['Saying no to a rushed Buy now message',0]]);return Q(`${x[0]}. Safe or unsafe?`,['Safe','Unsafe'],x[1],x[1]?'Unsafe. Stop and tell an adult.':'Safe. Good habit!')}
+};
+const PR={'What is money?':['coins','cnt'],'Needs and wants':['nw','cnt'],'Counting coins':['coins','change'],'Coins and notes':['cmpv','coins'],'Helping and earning':['times','coins'],'Saving in a jar':['coins','goal1'],'Think before you buy':['cmpv','change','nw'],'Sharing and giving':['share','coins'],'At the shop':['change','coins','cmpv'],'Keeping money safe':['safe','cnt'],'My first goal':['goal1','change'],'My money review':['coins','nw','change','safe','share']};
+L.forEach(l=>{const g=PR[l.n]||[];if(g.length){const d=+l.c.slice(-1);l.s.push(S('🎯 🐵','Practice time! Answer 16 quick questions. They change every time you play.'));for(let i=0;i<16;i++)l.s.push({t:'g',g:g[i%g.length],d})}});
+const A=document.querySelector('main'),$=s=>document.querySelector(s);
+let P={},V=true,li=null,si=0,B=[],cur;
+try{P=JSON.parse(localStorage.getItem('mx1')||'{}')}catch(e){}
+function say(t){if(!V||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/₹(\d+)/g,'$1 rupees'));u.rate=.88;u.pitch=1.15;const vs=speechSynthesis.getVoices();const v=vs.find(x=>/en-IN/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+function vt(){V=!V;$('#v').textContent=V?'🔊 Voice on':'🔇 Voice off';if(!V)speechSynthesis.cancel()}
+function home(){li=null;window.speechSynthesis&&speechSynthesis.cancel();let h='<h1>🐵 Money Explorers: Class 1</h1><p>A money course for kids. Join Coco the monkey. Press Start, listen, look and play. Do 2 or 3 lessons a week, and try the mission after each one. Practice questions are new every time you play. Do the 12 weeks in order, with the mission after each lesson.</p><div class="card"><b>Your personal finance toolbox</b><br>Earn, save, spend wisely, budget, borrow carefully, stay safe. Every lesson builds one of these six skills.</div>',last='';L.forEach((l,i)=>{if(l.c!=last){h+=`<h2>${l.c}</h2>`;last=l.c}h+=`<div class="card"><b>Week ${i+1}: ${l.n}</b> ${P[l.n]?'⭐':''}<br><small>${l.d}. ${l.s.length} slides</small><br><button onclick="go(${i})">${P[l.n]?'Play again':'Start'}</button></div>`});A.innerHTML=h}
+function go(i){li=i;si=0;show()}
+function rp(){li==null?home():show()}
+function next(){si++;show()}
+function show(){const l=L[li];let s=l.s[si];if(!s)return fin();if(s.t=='g')s=G[s.g](s.d);cur=s;B=[];
+let h=`<div class="bar"><i style="width:${si/l.s.length*100}%"></i></div><small>Week ${li+1}: ${l.n}</small><div class="card">`,post=null;
+if(s.t=='s'){h+=`<div class="big">${s.e.map(x=>`<span>${x}</span>`).join('')}</div><p class="say">${s.s}</p><div class="ctr"><button onclick="next()">Next ▶</button></div>`;say(s.s)}
+if(s.t=='q'){h+=`<p class="say"><b>${s.s}</b></p>`+s.o.map((o,k)=>`<button class="o" onclick="ans(${k})">${o}</button>`).join('')+'<p id="fb"></p>';say(s.s)}
+if(s.t=='k'){h+=`<p class="say"><b>${s.s}</b></p><div id="x"></div>`;post=()=>srt(0)}
+if(s.t=='n'){h+=`<p class="say"><b>${s.s}</b></p><div class="ctr"><input id="in" type="number" inputmode="numeric" style="font:inherit;padding:10px;width:120px;border-radius:12px;border:3px solid var(--a)"> <button onclick="nn()">Check</button></div><p id="fb" class="ctr"></p>`;say(s.s)}
+if(s.t=='m'){h+=`<p class="say"><b>${s.s}</b></p><div id="x"></div>`;say(s.s);post=sim}
+A.innerHTML=h+'</div>';post&&post()}
+function nn(){const s=cur,f=$('#fb');if($('#in').value==s.a){f.innerHTML=`<span class="ok">✅ Yes! ${s.f||''}</span><br><button onclick="next()">Next ▶</button>`;say('Yes! '+(s.f||''))}else{f.innerHTML='<span class="no">Not quite. Try again 🙂</span>';say('Not quite. Try again.')}}
+function ans(k){const s=cur,f=$('#fb');if(k==s.a){f.innerHTML=`<span class="ok">✅ Yes! ${s.f||''}</span><br><button onclick="next()">Next ▶</button>`;say('Yes! '+(s.f||''))}else{f.innerHTML='<span class="no">Not quite. Try again 🙂</span>';say('Not quite. Try again.')}}
+function srt(j){const s=cur;if(j>=s.i.length)return next();const it=s.i[j];$('#x').innerHTML=`<div class="big">${it[0]}</div><p class="ctr"><b>${it[1]}</b></p><div class="ctr"><button onclick="sa(${j},1)">${(s.l||['Need','Want'])[0]}</button><button onclick="sa(${j},0)">${(s.l||['Need','Want'])[1]}</button></div><p id="fb" class="ctr"></p>`;say(it[1]+'. '+(s.l||['Need','Want']).join(' or ')+'?')}
+function sa(j,v){const it=cur.i[j],ok=v==it[2];$('#fb').innerHTML=ok?`<span class="ok">✅ ${it[3]}</span>`:'<span class="no">Hmm, think again 🙂</span>';say(ok?it[3]:'Hmm, think again.');if(ok)setTimeout(()=>srt(j+1),2600)}
+function sim(){const s=cur,left=s.m-B.reduce((a,i)=>a+s.i[i][2],0);$('#x').innerHTML=`<div class="big" style="font-size:36px">💰 ₹${left} left</div><div class="ctr">`+s.i.map((it,i)=>`<button class="${B.includes(i)?'':'o'}" onclick="tg(${i})">${it[0]} ${it[1]} ₹${it[2]}</button>`).join('')+`</div><p class="ctr"><button onclick="chk()">Done ✔</button></p><p id="fb" class="ctr"></p>`}
+function tg(i){B=B.includes(i)?B.filter(x=>x!=i):[...B,i];sim()}
+function chk(){const s=cur,left=s.m-B.reduce((a,i)=>a+s.i[i][2],0);let m,ok=0;if(left<0)m='Oh no, you spent more than you have! Put something back.';else if(left<s.k)m=`You planned to keep ₹${s.k}, but only ₹${left} is left. Put something back!`;else{ok=1;m=`Great plan! You kept ₹${left}.`}$('#fb').innerHTML=`<span class="${ok?'ok':'no'}">${m}</span>`+(ok?'<br><button onclick="next()">Next ▶</button>':'');say(m)}
+function fin(){const l=L[li];P[l.n]=1;try{localStorage.setItem('mx1',JSON.stringify(P))}catch(e){}
+A.innerHTML=`<div class="card ctr"><div class="big">🏆🎉⭐</div><h2>Lesson complete!</h2><p><b>Your mission:</b> ${l.do}</p><button onclick="home()">Home</button>${L[li+1]?`<button onclick="go(${li+1})">Next lesson ▶</button>`:''}</div>`;say('Great job! Your mission: '+l.do)}
+home();
+</script></body></html>
